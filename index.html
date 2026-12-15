@@ -1,0 +1,798 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#18A8F8" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bike Uber" />
+  <title>Bike Uber • Exclusivo Betim - MG</title>
+
+  <!-- Ícone Oficial Bike Uber Embutido (Aparece ao Adicionar na Tela Inicial do Celular) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2318A8F8'/%3E%3Crect x='46' y='196' width='215' height='120' rx='16' fill='%23ffffff'/%3E%3Ctext x='153' y='278' font-family='Arial Rounded MT Bold, Arial, sans-serif' font-weight='900' font-size='74' fill='%2318A8F8' text-anchor='middle'%3EBike%3C/text%3E%3Ctext x='375' y='282' font-family='Arial, Helvetica, sans-serif' font-weight='700' font-size='84' fill='%23ffffff' text-anchor='middle'%3EUber%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2318A8F8'/%3E%3Crect x='46' y='196' width='215' height='120' rx='16' fill='%23ffffff'/%3E%3Ctext x='153' y='278' font-family='Arial Rounded MT Bold, Arial, sans-serif' font-weight='900' font-size='74' fill='%2318A8F8' text-anchor='middle'%3EBike%3C/text%3E%3Ctext x='375' y='282' font-family='Arial, Helvetica, sans-serif' font-weight='700' font-size='84' fill='%23ffffff' text-anchor='middle'%3EUber%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    /* =====================================================================
+       CSS 100% AUTOCONTIDO (ZERO DEPENDÊNCIA DE INTERNET PARA ESTILOS)
+       ===================================================================== */
+    :root {
+      --brand-blue: #18A8F8;
+      --brand-blue-dark: #0086D1;
+      --brand-blue-light: #E6F6FF;
+      --ink-900: #0F172A;
+      --ink-700: #334155;
+      --ink-500: #64748B;
+      --ink-400: #94A3B8;
+      --bg-gray: #F1F5F9;
+      --white: #FFFFFF;
+      --emerald: #10B981;
+      --emerald-bg: #D1FAE5;
+      --emerald-text: #065F46;
+      --danger: #EF4444;
+      --danger-bg: #FEE2E2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-gray);
+      color: var(--ink-900);
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* HEADER OFICIAL BIKE UBER (IDÊNTICO AO LOGOTIPO) */
+    .app-header {
+      background-color: var(--brand-blue);
+      color: var(--white);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-bike-box {
+      background-color: var(--white);
+      padding: 4px 12px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-bike-text {
+      color: var(--brand-blue);
+      font-weight: 900;
+      font-size: 24px;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      font-family: "Arial Rounded MT Bold", "Nunito", "Quicksand", sans-serif;
+    }
+
+    .brand-uber-text {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 25px;
+      letter-spacing: -0.6px;
+      line-height: 1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gps-pill {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .gps-pill:active {
+      transform: scale(0.96);
+    }
+
+    .gps-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #6EE7B7;
+      box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.35);
+    }
+
+    .gps-dot.danger {
+      background-color: #FCA5A5;
+      box-shadow: 0 0 0 3px rgba(252, 165, 165, 0.35);
+    }
+
+    .shield-btn {
+      background: var(--white);
+      color: var(--brand-blue);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .shield-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* FAIXA DE EXCLUSIVIDADE BETIM - MG */
+    .city-banner {
+      background-color: var(--ink-900);
+      color: var(--white);
+      font-size: 11.5px;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    .city-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .city-banner-right {
+      color: #38BDF8;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    /* ÁREA DO MAPA (HÍBRIDO: LEAFLET REAL + MAPA VETORIAL OFFLINE DE BETIM) */
+    .map-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 180px;
+      background-color: #E8EEF5;
+      overflow: hidden;
+    }
+
+    #leafletMap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    /* Mapa Vetorial Interativo de Betim - MG (Garante 100% funcionamento offline/local) */
+    #offlineBetimMap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #EDF2F7;
+    }
+
+    .map-floating-controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .map-fab {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid #E2E8F0;
+      background: var(--white);
+      color: var(--ink-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+    }
+
+    .map-fab.active {
+      background: var(--brand-blue);
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .map-fab:active {
+      transform: scale(0.94);
+    }
+
+    .map-mode-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 15;
+      background: rgba(15, 23, 42, 0.82);
+      color: var(--white);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* TELA DE BLOQUEIO FORA DE BETIM */
+    .geofence-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .geofence-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 24px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .geofence-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    /* PAINEL INFERIOR ESTILO UBER (BOTTOM SHEET) */
+    .bottom-panel {
+      background: var(--white);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.12);
+      z-index: 30;
+      max-height: 62dvh;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .drag-handle {
+      width: 44px;
+      height: 5px;
+      background: #CBD5E1;
+      border-radius: 999px;
+      margin: 10px auto 8px;
+      flex-shrink: 0;
+    }
+
+    /* ABAS: PEDIR CARONA vs DAR CARONA */
+    .mode-switcher {
+      padding: 0 16px 12px;
+      flex-shrink: 0;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-gray);
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--white);
+      color: var(--ink-900);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* CONTEÚDO ROLÁVEL */
+    .panel-body {
+      padding: 0 16px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* FORMULÁRIO DE ROTA (ESTILO UBER) */
+    .route-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 12px 14px;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .route-connector {
+      position: absolute;
+      left: 22px;
+      top: 32px;
+      bottom: 32px;
+      width: 2px;
+      background: #CBD5E1;
+    }
+
+    .route-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .route-row + .route-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .dot-origin {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      box-shadow: 0 0 0 4px #BAE6FD;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .dot-dest {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--ink-900);
+      box-shadow: 0 0 0 4px #E2E8F0;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .route-field {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .route-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink-400);
+      margin-bottom: 2px;
+    }
+
+    .route-select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-900);
+      outline: none;
+      padding: 2px 0;
+    }
+
+    /* CARD DA OPÇÃO BIKE UBER */
+    .ride-option-card {
+      border: 2px solid var(--brand-blue);
+      background: #F0F9FF;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .ride-option-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ride-bike-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--brand-blue);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .safe-tag {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    /* BOTÕES PRINCIPAIS */
+    .btn-primary-dark {
+      width: 100%;
+      background: var(--ink-900);
+      color: var(--white);
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+    }
+
+    .btn-primary-dark:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary-blue {
+      width: 100%;
+      background: var(--brand-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(24, 168, 248, 0.3);
+    }
+
+    .btn-primary-blue:active {
+      transform: scale(0.98);
+    }
+
+    /* PAINEL DE CORRIDA ATIVA */
+    .active-status-box {
+      background: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cyclist-match-card {
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 14px;
+      background: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-complete {
+      flex: 1;
+      background: var(--emerald);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* FORMULÁRIO DAR CARONA (LISTA) */
+    .register-card {
+      background: #F0F9FF;
+      border: 1.5px solid #BAE6FD;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-900);
+      outline: none;
+      margin-top: 8px;
+    }
+
+    .input-field:focus {
+      border-color: var(--brand-blue);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cyclist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 16px;
+      border: 1.5px solid #E2E8F0;
+      background: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .cyclist-item.offline {
+      opacity: 0.65;
+      background: #F8FAFC;
+    }
+
+    .status-chip {
+      border: none;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .status-chip.online {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+    }
+
+    .status-chip.paused {
+      background: #E2E8F0;
+      color: var(--ink-700);
+    }
+
+    .trash-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-400);
+      padding: 6px;
+      cursor: pointer;
+    }
+
+    /* MODAL DE SEGURANÇA */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 20px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    /* TOAST NOTIFICAÇÃO */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--ink-900);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Marcadores Leaflet customizados */
+    .lf-bike-pin {
+      background: var(--brand-blue);
+      color: white;
+      border: 3px solid white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(24, 168, 248, 0.5);
+    }
+    .lf-user-pin {
+      background: var(--ink-900);
+      border: 4px solid var(--brand-blue);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(24, 168, 248, 0.25);
+    }
+    .lf-dest-pin {
+      background: var(--ink-900);
+      color: white;
+      border: 3px solid white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO EXATO DO LOGOTIPO BIKE UBER -->
+  <header class="app-header">
+    <div class="brand-logo">
+      <div class="brand-bike-box">
+        <span class="brand-bike-text">Bike</span>
+      </div>
+      <span class="brand-uber-text">Uber</span>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="gps-pill" id="btnGpsStatus" onclick="handleGpsButton()">
+        <span class="gps-dot" id="gpsDot"></span>
+        <span id="gpsLabel">Betim • MG</span>
+      </button>
+
+      <button type="button" class="shield-btn" onclick="openSafetyModal()" aria-label="Segurança Betim">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- FAIXA DE EXCLUSIVIDADE MUNICIPAL -->
+  <div class="city-banner">
+    <div class="city-banner-left">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <span>Exclusivo na cidade de <strong>Betim - MG</strong></span>
+    </div>
+    <div class="city-banner-right">
+      <span id="onlineCounterText">3</span> ciclistas online
+    </div>
+  </div>
+
+  <!-- ÁREA DO MAPA INTERATIVO DE BETIM - MG -->
+  <main class="map-stage">
+    <!-- Mapa Real (Carrega automaticamente se houver internet/acesso CDN) -->
+    <div id="leafletMap"></div>
+
+    <!-- Mapa Vetorial Interativo Embutido de Betim - MG (Funciona 100% mesmo offline/arquivo local) -->
+    <svg id="offlineBetimMap" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="cityGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0"
